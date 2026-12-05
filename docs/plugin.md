@@ -54,6 +54,14 @@ dem Plugin-Programmierer ab.
     gibt sie mit `--quality-areas` an jeden Lauf. Es tauscht die Datei, eine
     halbe liest der Renderer also nie; fehlt sie oder ist sie kaputt, bricht
     der Lauf ab.
+  - **Ausnahme ab Plugin 0.24.0** (plugin#230): Ein fortgesetzter voller
+    Lauf bekommt den Schalter nicht. Mit geänderten Gebieten zeichnete er
+    sonst von vorn. So gelten die Gebiete des abgebrochenen Laufs, und das
+    nächste Update setzt die neue Datei um, siehe
+    [Gebiete mit eigener Stufe](benutzung/gebiete.md),
+    „Abbruch und `--resume`“. Ein fortgesetztes Update bekommt den Schalter.
+  - Mit `renderer.quality-areas: false` gibt das Plugin eine Datei mit
+    leerer Liste.
   - Ändert sich nur die Datei, reicht ein Update: Es zeichnet die Kacheln,
     deren Stufe sich ändert.
   - Ohne den Schalter gelten die Gebiete, die der Baum sich gemerkt hat; eine

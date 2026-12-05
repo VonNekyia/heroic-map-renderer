@@ -37,7 +37,9 @@ cargo run --release --manifest-path renderer/Cargo.toml -- --repack ./tiles/2x1-
 
 ## Mit zusammengelegten Farben
 
-1. Zuerst legt es `repack-offen.json` ab: Quelle, Ziel und Beginn.
+1. Zuerst legt es `repack-offen.json` ab: Quelle, Ziel und Beginn. Name
+   und Feld `ziel` liest das Plugin, siehe [Plugin](../plugin.md), „Was das
+   Plugin vom Renderer nutzt“.
 2. Dann trägt `map.json` das Ziel ein, bevor eine Kachel sich ändert. Jeder
    Lauf, der jetzt beginnt, packt schon so. Endet der Aufruf zwischen beiden
    Dateien, nennt der Baum noch die Quelle, und das Fortsetzen trägt das

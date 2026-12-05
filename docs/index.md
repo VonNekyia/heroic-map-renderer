@@ -60,7 +60,7 @@ einer Datei findet `git grep -l "<pfad>" docs/` ihre Seiten.
 
 ## Plugin
 
-- [Plugin](plugin.md): das Paper-Plugin im eigenen Repo, und was es vom Renderer nutzt: Schalter, Ordner der Bäume, den Kopf von `stand-neu.bin`, Ausgabe und Code, die Tokens für Download, Anmeldung und Sitzung, und Manifest.
+- [Plugin](plugin.md): das Paper-Plugin im eigenen Repo, und was es vom Renderer nutzt: Schalter, Ordner der Bäume, den Kopf von `stand-neu.bin`, Ausgabe und Code, `repack-offen.json`, die Tokens für Download, Anmeldung und Sitzung, und Manifest.
 
 ## Mod
 

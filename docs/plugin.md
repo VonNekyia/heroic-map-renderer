@@ -1,6 +1,6 @@
 ---
 title: Plugin
-description: Das Paper-Plugin lebt im eigenen Repo. Was es vom Renderer nutzt, die Schalter, den Ordner eines Baums, den Kopf von stand-neu.bin, die Ausgabe und den Code, den Fortschritt und die Schätzung als JSON, das Token für den Kartendownload Byte für Byte, das das Plugin ausstellt und der Server des Renderers prüft, die Tokens für Anmeldung und Sitzung der Webkarte, die Dateien für die Erkennung per IP und die Mitspieler im Web, das Manifest eines Baums mit Grösse und ETag jeder Kachel und den Aufruf --banners für die Sprites der Banner samt seiner Meldung.
+description: Das Paper-Plugin lebt im eigenen Repo. Was es vom Renderer nutzt, die Schalter, den Ordner eines Baums, den Kopf von stand-neu.bin, die Ausgabe und den Code, das Umpacken samt repack-offen.json, den Fortschritt und die Schätzung als JSON, das Token für den Kartendownload Byte für Byte, das das Plugin ausstellt und der Server des Renderers prüft, die Tokens für Anmeldung und Sitzung der Webkarte, die Dateien für die Erkennung per IP und die Mitspieler im Web, das Manifest eines Baums mit Grösse und ETag jeder Kachel und den Aufruf --banners für die Sprites der Banner samt seiner Meldung.
 code:
   - renderer/src/cli.rs
   - renderer/src/render/stand.rs
@@ -9,6 +9,7 @@ code:
   - renderer/src/cli/manifest.rs
   - renderer/tests/fixtures/manifest.json
   - renderer/src/cli/banner.rs
+  - renderer/src/cli/verdichten.rs
 ---
 
 # Plugin
@@ -78,6 +79,20 @@ dem Plugin-Programmierer ab.
     `map.json` wie der Renderer: `quality`, sonst mit `"compact": true`
     `maximal_compact`, sonst `maximal`. Sein Status nennt sie in der Zeile
     `Packung`, siehe [map.json](benutzung/map-json.md), „Die Stufe“.
+- **Umpacken mit `--repack`** für `/heroicmap repack` (Plan an #421,
+  freigegeben am 05.12.), siehe [Umpacken](benutzung/umpacken.md):
+  - Der Aufruf ist `--repack <baum> --quality <stufe>` mit `--threads`,
+    `--low-priority` und bei einem Baum zum Download `--manifest`, nie neben
+    einem anderen Lauf auf demselben Baum.
+  - **`repack-offen.json`** im Ordner eines Baums: Das Plugin liest, ob die
+    Datei liegt, und daraus nur das Feld `ziel`, den Namen einer Stufe.
+    Liegt sie, ist das Umpacken nicht fertig, auch wenn `map.json` schon das
+    Ziel nennt; die Ampel ist gelb. Nennt die Config keine Stufe, setzt das
+    Plugin mit diesem Ziel fort. Eine unlesbare Datei zählt wie „liegt, Ziel
+    unbekannt“. `quelle` und `beginn` liest es nicht.
+  - **Schnittstelle:** Der Name `repack-offen.json` und das Feld `ziel`
+    ändern sich nicht still, wie die Marke `manifest-offen-`, siehe
+    „Manifest“. Wer daran etwas ändert, spricht es vorher mit dem Plugin ab.
 - **Bei `top-north` der nächste Pixel** ([0094](entscheidungen/0094-von-oben-der-naechste-pixel.md)):
   Ein Baum aus `top-north` verkleinert seine Pyramide je 2 × 2 mit einem
   Pixel, ohne Schalter. Der erste Lauf des neuen Renderers auf einem

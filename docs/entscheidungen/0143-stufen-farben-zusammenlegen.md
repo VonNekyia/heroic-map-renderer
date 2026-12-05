@@ -149,7 +149,8 @@ maximal einfach als qualitätsstufen ein“).
   - Ein neuer Renderer liest den Baum danach als `maximal` und packt so
     weiter; die Kacheln der Stufe bleiben, bis ein Lauf sie neu zeichnet.
     Ein Update mit `--quality` der alten Stufe bricht ab, „dieser Lauf
-    will“. Zurück zur Stufe führt nur ein voller Lauf mit `--quality`.
+    will“. Zurück zur Stufe führt ein voller Lauf mit `--quality`, seit
+    [0146](0146-umpacken.md) auch `--repack`, siehe dort „Folgen“.
 - **Später, nicht Teil dieser Entscheidung:**
   - Gebiete mit eigener Stufe; die höchste Stufe gewinnt. Entschieden in
     [0145](0145-gebiete-mit-eigener-stufe.md).

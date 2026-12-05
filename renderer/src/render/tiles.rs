@@ -1151,6 +1151,26 @@ mod tests {
             lege_zusammen(&mut zweimal, staerke);
             assert_eq!(zweimal, einmal, "{staerke}");
         }
+        // Auch wenn ein Vertreter nach dem ersten Durchgang häufiger ist als
+        // einer vor ihm: 10 × v, 9 × c, 5 × f, f nur einen Schritt von c.
+        let (v, c, f) = (
+            [101, 100, 100, 255],
+            [100, 100, 100, 255],
+            [100, 100, 101, 255],
+        );
+        let bild = RgbaImage::from_fn(6, 4, |x, y| {
+            image::Rgba(match y * 6 + x {
+                0..10 => v,
+                10..19 => c,
+                _ => f,
+            })
+        });
+        let mut einmal = bild.clone();
+        lege_zusammen(&mut einmal, 2);
+        assert_ne!(einmal, bild);
+        let mut zweimal = einmal.clone();
+        lege_zusammen(&mut zweimal, 2);
+        assert_eq!(zweimal, einmal);
     }
 
     /// [`lege_zusammen`] in der einfachsten Form: sucht den Vertreter unter

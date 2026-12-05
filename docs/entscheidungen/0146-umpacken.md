@@ -93,6 +93,20 @@ einen fertigen Baum um, und nur von `maximal` nach `maximal_compact`, siehe
 - Ein Baum mit Gebieten lässt sich wieder verdichten.
 - Jeder Spieler mit dem Mod lädt einen umgepackten Baum zum Download einmal
   neu, wie nach einem vollen Lauf mit anderer Stufe, siehe 0143.
+- **Nach einem Renderer von vor den Stufen** stellt `--repack` mit der
+  alten Stufe sie wieder her. Ein solcher Renderer packt im Update die
+  Kacheln seines Gebiets verlustfrei und schreibt `map.json` ohne
+  `quality`, siehe 0143, „Folgen“. Der Baum gilt danach als `maximal`, und
+  `--repack` nimmt ihn an. Die übrigen Kacheln tragen schon zusammengelegte
+  Farben; ein zweites Zusammenlegen ändert keinen Pixel, weil `vertritt`
+  symmetrisch ist. Danach gleicht der Baum Byte für Byte einem vollen Lauf
+  mit der Stufe (`umpacken_nach_einem_aelteren_renderer`).
+- **Die Hashes solcher Kacheln** gelten den zusammengelegten Pixeln statt
+  denen davor. Zeichnet ein Update eine davon mit gleichen Pixeln, kodiert
+  es sie einmal umsonst und baut ihre Eltern neu, siehe
+  [0124](0124-pyramide-nur-ueber-neuen-kindern.md). Die Dateien bleiben
+  liegen, weil die Bytes gleich sind, mit Zeit und ETag; danach stimmt der
+  Hash.
 - Wer einen halb umgepackten Baum kopiert und den Dateien dabei neue Zeiten
   gibt, macht jede Kachel jünger als den Beginn. Das Fortsetzen hielte dann
   alles für umgepackt; nur ein voller Lauf macht den Baum wieder richtig,

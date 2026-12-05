@@ -27,6 +27,11 @@ cargo run --release --manifest-path renderer/Cargo.toml -- --repack ./tiles/2x1-
 | `maximal` oder `maximal_compact` | `good`, `small`, `minimal` | Basis und native Stufen mit zusammengelegten Farben, danach die Eltern neu |
 | `good`, `small`, `minimal` | jede | Fehler, vor der ersten Datei; zurück führt nur ein voller Lauf mit `--quality` |
 
+- **Nach einem Renderer von vor den Stufen** gilt ein Baum als `maximal`,
+  auch wenn die meisten Kacheln noch die alte Stufe tragen. `--repack` mit
+  der alten Stufe stellt sie wieder her, siehe
+  [0146](../entscheidungen/0146-umpacken.md), „Folgen“.
+
 - **Je Kachel** gilt die höchste Stufe aus dem Ziel und den gemerkten
   Gebieten, siehe [Gebiete mit eigener Stufe](gebiete.md). `--quality-areas`
   gibt es an `--repack` nicht; eine neue Datei setzt das nächste Update um.

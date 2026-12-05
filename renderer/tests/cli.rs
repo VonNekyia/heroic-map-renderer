@@ -10209,6 +10209,64 @@ fn umpacken_gleicht_einem_vollen_lauf() {
     }
 }
 
+/// Ein Baum mit `good` nach dem Update eines Renderers von vor den Stufen:
+/// Jede Kachel mit geradem x ist verlustfrei ohne Vorstufe gepackt,
+/// `map.json` nennt keine Stufe mehr. `--repack --quality good` macht ihn
+/// Byte für Byte zu einem vollen Lauf mit `good`; ein zweites Zusammenlegen
+/// ändert keinen Pixel.
+/// Siehe docs/entscheidungen/0146-umpacken.md, „Folgen“.
+#[test]
+fn umpacken_nach_einem_aelteren_renderer() {
+    let welt = weite_welt();
+    let kamera = ["--scale", "16", "--native-levels", "1"];
+    let name = baum_name(&kamera);
+    let lauf = |stufe: &str| {
+        let b = neuer_baum(&name);
+        let args: Vec<&str> = kamera.iter().copied().chain(["--quality", stufe]).collect();
+        gelungen(&tiles(welt.path(), b.path(), &args));
+        b
+    };
+    let (gut, roh) = (lauf("good"), lauf("maximal"));
+    let baum = neuer_baum(&name);
+    kopiere_ordner(gut.path().parent().unwrap(), baum.path().parent().unwrap());
+    let kacheln = dateien(roh.path());
+    let gerade = |rel: &String| rel.split('/').nth(1).unwrap().parse::<i32>().unwrap() % 2 == 0;
+    for rel in kacheln.iter().filter(|rel| gerade(rel)) {
+        std::fs::copy(roh.path().join(rel), baum.path().join(rel)).unwrap();
+    }
+    let karte = baum.path().join("map.json");
+    let mut info: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&karte).unwrap()).unwrap();
+    assert_eq!(
+        info.as_object_mut().unwrap().remove("quality"),
+        Some("good".into())
+    );
+    std::fs::write(&karte, serde_json::to_vec_pretty(&info).unwrap()).unwrap();
+    // Gemischt: Kacheln ohne Vorstufe und welche, deren Farben schon
+    // zusammengelegt sind.
+    let (ist, soll, ohne) = (
+        schnappschuss(baum.path()),
+        schnappschuss(gut.path()),
+        schnappschuss(roh.path()),
+    );
+    let anders = |rel: &&String| soll[*rel] != ohne[*rel];
+    assert!(
+        kacheln
+            .iter()
+            .filter(anders)
+            .any(|rel| gerade(rel) && ist[rel] != soll[rel])
+    );
+    assert!(
+        kacheln
+            .iter()
+            .filter(anders)
+            .any(|rel| !gerade(rel) && ist[rel] == soll[rel])
+    );
+
+    gelungen(&umpacken(baum.path(), "good", None));
+    gleiche_baeume(baum.path(), gut.path(), "nach einem älteren Renderer");
+}
+
 /// Bricht `--repack` mitten in einem Block ab, setzt ein neuer Aufruf fort:
 /// Was seit dem Beginn geschrieben wurde, gilt als umgepackt, auch ohne
 /// Hashes. Danach gleicht der Baum einem vollen Lauf. Ebenso, wenn

@@ -45,9 +45,9 @@ dem Plugin-Programmierer ab.
   - Von einem Baum unter `maximal_compact` gibt es kein Zurück auf einen
     Renderer von vor den Stufen, also auch nicht auf ein älteres Plugin. Er
     überliest `quality`, packt in seinem Update verlustfrei schnell und
-    schreibt `map.json` ohne das Feld; danach führt nur ein voller Lauf mit
-    `--quality` zur Stufe zurück, siehe
-    [0143](entscheidungen/0143-stufen-farben-zusammenlegen.md), „Folgen“.
+    schreibt `map.json` ohne das Feld. Zur Stufe zurück führt danach ein
+    voller Lauf mit `--quality` oder `--repack` mit der alten Stufe, siehe
+    [0146](entscheidungen/0146-umpacken.md), „Folgen“.
 - **Gebiete mit eigener Stufe,** siehe
   [Gebiete mit eigener Stufe](benutzung/gebiete.md):
   - Das Plugin schreibt die Gebiete der anderen Plugins in eine Datei und

@@ -150,19 +150,21 @@ Dateien.
 
 - **Verglichen:** jede Kachel `*.webp`, mit Relief auch die der Schicht und
   des Rests; `map.json`; die Höhen.
-- **Nicht verglichen,** weil sie schon zwischen zwei gleichen Läufen
-  abweichen:
+- **Nicht verglichen:**
   - **die Hashes** in `pixel/`, mit Relief auch in `relief/pixel/` und
-    `relief/rest/pixel/`: Jeder Eintrag trägt die Zeit der letzten Änderung
-    seiner Kachel in ns, siehe [Updates](../benutzung/updates.md), „Gleiche
-    Pixel“. Die Einträge stehen nach ihrem Platz geordnet, die Reihenfolge
-    der Threads ändert daran nichts.
-  - **das Manifest:** Sein ETag ist Grösse und Zeit jeder Kachel, siehe
-    [Plugin](../plugin.md), „Format“.
+    `relief/rest/pixel/`. Sie weichen schon zwischen zwei gleichen Läufen
+    ab: Jeder Eintrag trägt die Zeit der letzten Änderung seiner Kachel in
+    ns, siehe [Updates](../benutzung/updates.md), „Gleiche Pixel“. Die
+    Einträge stehen nach ihrem Platz geordnet, die Reihenfolge der Threads
+    ändert daran nichts.
+  - **das Manifest:** Sein ETag ist Grösse und Zeit jeder Kachel, es weicht
+    also ebenso ab, siehe [Plugin](../plugin.md), „Format“.
+  - **der Stand,** `stand.bin` und `stand/`: `schnappschuss` nimmt ihn
+    nicht mit.
 - **`map.json` nur bei derselben Kennung:** `world` beginnt mit einem Salz,
   das jeder Baum bei seinem ersten Lauf zufällig bekommt, siehe
   [Welten und Kennung](../benutzung/welten.md), „Die Kennung“. Die Welten
-  der Tests haben kein `level.dat` und damit `"world": null`. Zwei Bäume
+  dieser Tests haben kein `level.dat` und damit `"world": null`. Zwei Bäume
   derselben echten Welt unterscheiden sich in `world`; `--repack` und
   Updates behalten das Salz ihres Baums.
 

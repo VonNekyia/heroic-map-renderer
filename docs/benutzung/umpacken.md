@@ -13,8 +13,9 @@ fünf Stufen um, ohne Welt und ohne Assets (`packe_um` in
 [`renderer/src/cli/verdichten.rs`](../../renderer/src/cli/verdichten.rs)).
 Danach gleicht er Byte für Byte einem vollen Lauf mit dieser Stufe und
 denselben Gebieten, in Kacheln und `map.json`; was das heisst, steht in
-[Tests](../entwicklung/tests.md), „Gleich wie ein voller Lauf“. Die Stufen stehen in [map.json](map-json.md), „Die
-Stufe“. Entschieden in [0146](../entscheidungen/0146-umpacken.md).
+[Tests](../entwicklung/tests.md), „Gleich wie ein voller Lauf“. Die Stufen
+stehen in [map.json](map-json.md), „Die Stufe“. Entschieden in
+[0146](../entscheidungen/0146-umpacken.md).
 
 ```bash
 cargo run --release --manifest-path renderer/Cargo.toml -- --repack ./tiles/2x1-se --quality good --threads 1 --low-priority

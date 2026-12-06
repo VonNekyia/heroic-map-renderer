@@ -24,7 +24,8 @@ einen fertigen Baum um, und nur von `maximal` nach `maximal_compact`, siehe
 
 - **`--repack <baum> --quality <stufe>`** packt einen fertigen Baum um, ohne
   Welt und Assets. Danach gleicht er Byte für Byte einem vollen Lauf mit
-  dieser Stufe und denselben Gebieten. Je Kachel gilt die höchste Stufe aus
+  dieser Stufe und denselben Gebieten, in Kacheln und `map.json`, siehe
+  [Tests](../entwicklung/tests.md), „Gleich wie ein voller Lauf“. Je Kachel gilt die höchste Stufe aus
   dem Ziel und den gemerkten Gebieten.
 - **Nur von `maximal` oder `maximal_compact` aus.** Ein Baum mit
   zusammengelegten Farben hat die Pixel davor nicht mehr; zurück führt nur

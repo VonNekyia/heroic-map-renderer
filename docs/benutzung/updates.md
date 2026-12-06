@@ -20,7 +20,9 @@ aus ihm zeichnet. Ein Update vergleicht den Stand mit der Welt, liest nur
 Chunks mit neuem Stempel und zeichnet um jeden geänderten Chunk ein Gebiet
 neu. Das Ergebnis gleicht Byte für Byte einem vollen Lauf über dieselbe
 Welt (`update_gleicht_einem_vollen_lauf` in
-[`renderer/tests/cli.rs`](../../renderer/tests/cli.rs)). Entschieden in
+[`renderer/tests/cli.rs`](../../renderer/tests/cli.rs)), in Kacheln und
+`map.json`, siehe [Tests](../entwicklung/tests.md), „Gleich wie ein voller
+Lauf“. Entschieden in
 [0062](../entscheidungen/0062-updates-nach-stempel-und-fingerabdruck.md).
 
 ## Ein Update

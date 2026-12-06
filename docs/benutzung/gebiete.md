@@ -138,7 +138,8 @@ im iso und von oben. Schicht und Rest prüft `schicht_bleibt_in_gebieten_wie_ohn
 - **Geprüft** in `update_mit_gebieten_gleicht_einem_vollen_lauf`: Gebiet
   verschoben, weg, neu, Chunks darin geändert und ohne den Schalter; jedes
   Mal gleicht der Baum Byte für Byte einem vollen Lauf mit denselben
-  Gebieten, im iso und von oben.
+  Gebieten, im iso und von oben, siehe [Tests](../entwicklung/tests.md),
+  „Gleich wie ein voller Lauf“.
 
 ## Abbruch und `--resume`
 

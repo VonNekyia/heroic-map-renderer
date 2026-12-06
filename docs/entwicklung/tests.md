@@ -1,6 +1,6 @@
 ---
 title: Tests
-description: Wie man die Tests laufen lässt, welche Datei was prüft, woher Fixtures und Sollwerte kommen und wie die Goldbilder Änderungen am Bild auffangen.
+description: Wie man die Tests laufen lässt, welche Datei was prüft, was „gleicht einem vollen Lauf“ vergleicht, woher Fixtures und Sollwerte kommen und wie die Goldbilder Änderungen am Bild auffangen.
 code:
   - renderer/tests/assets.rs
   - renderer/tests/cli.rs
@@ -139,6 +139,34 @@ rund zwei Sekunden. Im Debug-Build dauerte er zu lange und trägt dort
 | `web/tests/pick.spec.ts` | den Strahl: für 2:1, 8:5, 4:3, 1:1, 5:3, `top`, `top-north` und `north-45` jeder Bildpunkt eines kleinen Geländes gegen den Würfel, den das Zeichnen dort in der Reihenfolge (y, v, u) und nach der Füllregel hinterlässt; dazu die Projektion jeder Kamera und die Kantenpixel auf Oberseiten und an Wänden gegen `renderer/tests/fixtures/projektion.json` des Renderers |
 
 Dazu stehen Unit-Tests in den Quelldateien selbst, unter `mod tests`.
+
+## Gleich wie ein voller Lauf
+
+Viele Tests vergleichen einen Baum mit einem vollen Lauf über dieselbe Welt,
+etwa nach einem Update oder nach `--repack` (`gleiche_baeume` und
+`schnappschuss` in [`renderer/tests/cli.rs`](../../renderer/tests/cli.rs)).
+„Gleicht Byte für Byte einem vollen Lauf“ heisst in der Doku: in diesen
+Dateien.
+
+- **Verglichen:** jede Kachel `*.webp`, mit Relief auch die der Schicht und
+  des Rests; `map.json`; die Höhen.
+- **Nicht verglichen:**
+  - **die Hashes** in `pixel/`, mit Relief auch in `relief/pixel/` und
+    `relief/rest/pixel/`. Sie weichen schon zwischen zwei gleichen Läufen
+    ab: Jeder Eintrag trägt die Zeit der letzten Änderung seiner Kachel in
+    ns, siehe [Updates](../benutzung/updates.md), „Gleiche Pixel“. Die
+    Einträge stehen nach ihrem Platz geordnet, die Reihenfolge der Threads
+    ändert daran nichts.
+  - **das Manifest:** Sein ETag ist Grösse und Zeit jeder Kachel, es weicht
+    also ebenso ab, siehe [Plugin](../plugin.md), „Format“.
+  - **der Stand,** `stand.bin` und `stand/`: `schnappschuss` nimmt ihn
+    nicht mit.
+- **`map.json` nur bei derselben Kennung:** `world` beginnt mit einem Salz,
+  das jeder Baum bei seinem ersten Lauf zufällig bekommt, siehe
+  [Welten und Kennung](../benutzung/welten.md), „Die Kennung“. Die Welten
+  dieser Tests haben kein `level.dat` und damit `"world": null`. Zwei Bäume
+  derselben echten Welt unterscheiden sich in `world`; `--repack` und
+  Updates behalten das Salz ihres Baums.
 
 ## Fixtures
 

@@ -69,7 +69,7 @@ einer Datei findet `git grep -l "<pfad>" docs/` ihre Seiten.
 ## Entwicklung
 
 - [Aufbau des Codes](entwicklung/aufbau.md): welche Datei was tut.
-- [Tests](entwicklung/tests.md): laufen lassen, Fixtures, Kameras, Goldbilder, GPU-Tests.
+- [Tests](entwicklung/tests.md): laufen lassen, was „gleich wie ein voller Lauf“ heisst, Fixtures, Kameras, Goldbilder, GPU-Tests.
 - [CI](entwicklung/ci.md): die Jobs, die Basis einer PR und die Doku-Prüfung.
 - [Weitergabe](entwicklung/weitergabe.md): wie das Release-Binär für eine Weitergabe gebaut ist, Release-Profil, statische CRT unter Windows, Grösse roh und gepackt, Linux und glibc, und was die CI daran prüft.
 - [Drittlizenzen](entwicklung/drittlizenzen.md): was jeder Weitergabe des Binärs beiliegt, wie `renderer/drittlizenzen.py` die Hinweise auf die Lizenzen der Crates erzeugt und was die CI daran prüft.

@@ -757,6 +757,8 @@ async function start(): Promise<void> {
   const map = L.map('map', {
     crs: crs(info),
     maxZoom: hoechste,
+    // Sonst folgt die Karte zwei Fingern über die Grenze und federt zurück; siehe docs/frontend.md, „Zoom mit zwei Fingern“.
+    bounceAtZoomLimits: false,
     attributionControl: false,
   });
   // Ein Skin gestaltet um die Karte und sagt, was als ganze Karte gilt. Er

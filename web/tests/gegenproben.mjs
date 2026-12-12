@@ -39,6 +39,10 @@ export default [
   // Das Rad, 0135.
   // Das Rad in Chromium unter Windows.
   // Das Rad aus der gebrochenen Gesamtansicht; die Tests laufen im Tablett.
+  // Der Zoom mit zwei Fingern, #462.
+  { name: 'federt-oben', datei: 'src/main.ts', alt: '    bounceAtZoomLimits: false,\n', neu: '', spec: 'tests/zwei-finger.spec.ts', titel: 'an der Grenze, Stufe 2' },
+  { name: 'federt-unten', datei: 'src/main.ts', alt: '    bounceAtZoomLimits: false,\n', neu: '', spec: 'tests/zwei-finger.spec.ts', titel: 'an der Grenze, Stufe -2' },
+  { name: 'ueber-die-grenze', datei: 'src/main.ts', alt: '    bounceAtZoomLimits: false,\n', neu: '', spec: 'tests/zwei-finger.spec.ts', titel: 'über die Grenze hinaus' },
   // Das Rad über der Tafel.
   { name: 'tafel-faengt-rad', datei: 'src/ebenen.ts', alt: "L.DomEvent.off(inhalt, 'wheel', L.DomEvent.stopPropagation);", neu: '', spec: 'tests/ebenen.spec.ts', titel: 'die Tafel fängt das Rad nicht' },
   { name: 'tafel-scrollt-und-zoomt', datei: 'src/ebenen.ts', alt: 'if (platz > 1) e.stopPropagation();', neu: 'if (platz < 0) e.stopPropagation();', spec: 'tests/ebenen.spec.ts', titel: 'in der Tafel scrollt das Rad' },

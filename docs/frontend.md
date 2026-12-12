@@ -171,6 +171,28 @@ Das Rad zoomt mit Leaflets `scrollWheelZoom` und seinen Vorgaben, siehe
 - Was ein echtes Rad oder Touchpad je Raste meldet, ist nicht gemessen; die
   Tests erzeugen ihre Ereignisse selbst.
 
+## Zoom mit zwei Fingern
+
+Der Zoom mit zwei Fingern ist Leaflets `touchZoom`. Solange die Finger
+liegen, folgt die Karte ihnen stufenlos; beim Loslassen rundet Leaflet auf
+eine ganze Stufe (`zoomSnap` 1).
+
+- **An der höchsten und der tiefsten Stufe bleibt die Karte stehen**
+  (`bounceAtZoomLimits: false` in [`main.ts`](../web/src/main.ts)). Mit
+  Leaflets Vorgabe folgte sie den Fingern darüber hinaus, federte beim
+  Loslassen zurück und verrutschte dabei zur Seite.
+- **Bekannte Lücke:** Wer um weniger als eine halbe Stufe spreizt oder
+  kneift, landet wieder auf der Stufe vom Anfang. Beim Runden behält Leaflet
+  ausserdem die Mitte der ungerundeten Stufe. Liegen die Finger neben der
+  Mitte des Fensters, steht der Punkt unter ihnen danach woanders. Der Weg
+  dafür ist offen, siehe
+  [#462](https://github.com/VonNekyia/heroic-map-renderer/issues/462).
+- **Formen und Nadeln** liegen nach der Geste zueinander wie frisch geladen.
+  Das ist im Test belegt; [0137](entscheidungen/0137-pfade-erst-nach-dem-zoom.md)
+  hatte es nur am Code von Leaflet gelesen.
+- Die Tests setzen die Finger in Chromium selbst. Ein echtes Telefon ist nicht
+  geprüft.
+
 ## Grundschicht
 
 Unter den Kacheln liegt eine zweite Ebene derselben Kacheln, drei Stufen

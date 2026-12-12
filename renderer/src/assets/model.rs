@@ -609,8 +609,8 @@ fn array<'a>(value: &'a Value, what: &str) -> Result<&'a [Value]> {
 }
 
 /// `convertToString`: jedes Primitiv, eine Zahl so, wie sie dasteht.
-// ponytail: serde_json liest `-0` als `0` und `1E5` als `1e+5`. Das zählt
-// nur bei Zahlen als Namen.
+// ponytail: serde_json liest `1E5` als `1e+5`. Das zählt nur bei Zahlen als
+// Namen.
 fn string(value: &Value, what: &str) -> Result<String> {
     match value {
         Value::String(text) => Ok(text.clone()),
@@ -684,6 +684,20 @@ mod tests {
             .iter()
             .map(|(k, v)| (k.to_string(), parse_slot(&Value::from(*v)).unwrap()))
             .collect()
+    }
+
+    /// `-0` behält sein Vorzeichen, als Text und als Zahl.
+    /// Siehe docs/renderer/blockstates.md, „JSON wie Gson“.
+    #[test]
+    fn minus_null_wie_gson() {
+        let lies = |text: &str| -> Value { serde_json::from_str(text).unwrap() };
+        for (text, negativ) in [("-0", true), ("0", false)] {
+            let wert = lies(text);
+            assert_eq!(string(&wert, text).unwrap(), text);
+            let zahl = float(&wert, text).unwrap();
+            assert_eq!(zahl, 0.0, "{text}");
+            assert_eq!(zahl.is_sign_negative(), negativ, "{text}");
+        }
     }
 
     /// Wie `TextureSlots.getMaterial`, gegengeprüft mit den echten Klassen
